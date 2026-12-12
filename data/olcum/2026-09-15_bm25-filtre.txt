@@ -1,0 +1,48 @@
+
+[1mCevap ölçümü[0m
+
+  kategori        dogru  fazla katman     sadakat     sn  soru
+  ----------------------------------------------------------------------------------------------
+  liste_parca         [92m✓[0m      [90m·[0m [93m          [0m     1.0   35.5  AKTS nedir?
+  tekil               [91m✗[0m      [90m·[0m [91mgetirme   [0m     1.0   36.1  Tezli yüksek lisans programı kaç yarıyıl
+  cok_durumlu         [92m✓[0m      [90m·[0m [93m          [0m     1.0   72.8  Doktora programına başvuruda ALES puanı 
+  cok_durumlu         [91m✗[0m      [90m·[0m [91müretim    [0m     1.0  128.0  Bütün ALES puan sınırları nelerdir, isti
+  cok_durumlu         [92m✓[0m      [90m·[0m [93m          [0m     1.0   98.3  ales puan sınırı
+  tekil               [92m✓[0m      [90m·[0m [93m          [0m     1.0   59.7  Zorunlu staj kaç iş günüdür?
+  sozlesme            [93m—[0m      [90m·[0m [93m          [0m     0.0    0.0  Hizmet bedeli aylık ne kadar?
+  sozlesme            [93m—[0m      [90m·[0m [93m          [0m     0.0    0.0  Sözleşme nasıl feshedilir?
+  coklu_dil           [93m—[0m      [90m·[0m [93m          [0m     0.0    0.0  How many annual leave days are employees
+  kunye               [92m✓[0m      [90m·[0m [93m          [0m     1.0   25.5  İç denetim prosedürünün doküman numarası
+  kunye               [92m✓[0m      [90m·[0m [93m          [0m     1.0   21.2  Staj yönergesinin doküman numarası nedir
+  madde_atfi          [92m✓[0m      [90m·[0m [93m          [0m     1.0   45.0  Anabilim dalı nedir?
+  liste_parca         [92m✓[0m      [90m·[0m [93m          [0m     1.0  113.4  Erasmus+ stajı nedir?
+  baslik_sorusu       [92m✓[0m      [90m·[0m [93m          [0m     1.0  102.8  Tezsiz yüksek lisans programı nedir?
+  baslik_sorusu       [92m✓[0m      [90m·[0m [93m          [0m     1.0  114.8  Staj süreçleri nedir?
+  kapsam              [92m✓[0m      [92m0[0m [93m          [0m     1.0   45.1  Önceki Staj Derslerinin Saydırılması
+  kapsam+geçmiş       [92m✓[0m      [92m0[0m [93m          [0m     1.0   28.5  Önceki Staj Derslerinin Saydırılması
+  yandal              [92m✓[0m      [92m0[0m [93m          [0m     1.0   45.9  ⊂ Yandal programına başvurmak için gereken
+  yandal              [91m✗[0m      [92m0[0m [91müretim    [0m     0.5   43.5  ⊂ Yandala 2. sınıfta başvurabilir miyim?
+  yandal              [92m✓[0m      [92m0[0m [93m          [0m     1.0   47.7  ⊂ Yandalda aldığım dersleri anadalımda say
+  yandal              [92m✓[0m      [91m1[0m [93mdisiplin  [0m     1.0   73.7  ⊂ Yandal programından mezun olmak için hem
+  yandal              [92m✓[0m      [92m0[0m [93m          [0m     1.0   49.1  ⊂ Anadalımdan mezun oldum ama yandalı henü
+  yandal·kısaltma      [91m✗[0m      [92m0[0m [91müretim    [0m     0.0   27.5  ⊂ Yandal başvurusu için GANO kaç olmalıdır
+  yandal·kısaltma      [92m✓[0m      [92m0[0m [93m          [0m     1.0   31.3  ⊂ GANO'm 2.74, yandala başvurabilir miyim?
+  yandal·sınır        [92m✓[0m      [91m1[0m [93mdisiplin  [0m     1.0   36.6  ⊂ GANO'm 2.75, yandala başvurabilir miyim?
+  yandal·ifade        [92m✓[0m      [92m0[0m [93m          [0m     1.0   30.8  ⊂ Yandala başvurmak için kaç ortalama lazı
+  yandal·kontrol      [92m✓[0m      [92m0[0m [93m          [0m     1.0   30.5  ⊂ Yandal başvurusu için genel akademik ort
+  kapsam              [92m✓[0m      [92m0[0m [93m          [0m     1.0   43.0  Erasmus stajı süresi ne kadardır?
+    [91mkapsam taşması[0m: ilişiği kesilir   (Yandal programından mezun olmak iç)
+    [91mkapsam taşması[0m: yarıyıl   (GANO'm 2.75, yandala başvurabilir )
+    [91meksik olgu[0m: doktora tezli 60, doktora lisansla 80   (Bütün ALES puan sınırları nelerdir)
+
+  [93m3 soru atlandı — belgesi depoda yok: hizmet_sozlesmesi.pdf, test_ingilizce.md[0m
+
+  doğru cevap : [1m21/25[0m (%84)
+  kapsam        : [1m11/13[0m taşma yok  (12 soruda ölçüt yok)
+  hata katmanı: üretim 3 · disiplin 2 · getirme 1
+  ⊂ = belge filtresiyle ölçüldü (arayüzde belge seçili gibi)
+  ort. sadakat: 0.94
+  süre medyan : 45.0 sn  (en kötü 128.0)
+
+  konu dışı çekimserlik: [1m5/5[0m
+

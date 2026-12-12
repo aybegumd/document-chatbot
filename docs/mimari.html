@@ -1,0 +1,805 @@
+<title>Belge Chatbotu Mimarisi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+
+<style>
+  :root {
+    --ground:      #F5F7FA;
+    --surface:     #FFFFFF;
+    --surface-2:   #EDF1F6;
+    --ink:         #171B22;
+    --ink-2:       #4A5566;
+    --ink-3:       #778394;
+    --line:        #D8E0EA;
+    --line-2:      #E8EDF3;
+    --accent:      #2B4C7E;
+    --accent-soft: #E6EDF7;
+    --measure:     #A8762C;
+    --measure-soft:#F7EEDD;
+    --good:        #2F6B4F;
+    --good-soft:   #E3F0E9;
+
+    --serif: "Zilla Slab", Georgia, serif;
+    --sans:  "Source Sans 3", system-ui, -apple-system, sans-serif;
+    --mono:  "JetBrains Mono", ui-monospace, Menlo, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground:      #101319;
+      --surface:     #171B23;
+      --surface-2:   #1E242E;
+      --ink:         #E7ECF3;
+      --ink-2:       #A3AFC0;
+      --ink-3:       #6F7C8E;
+      --line:        #2A323E;
+      --line-2:      #222933;
+      --accent:      #7FA6DC;
+      --accent-soft: #1B2635;
+      --measure:     #D6A54F;
+      --measure-soft:#2A2317;
+      --good:        #6FBE94;
+      --good-soft:   #16261E;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ground:      #101319;
+    --surface:     #171B23;
+    --surface-2:   #1E242E;
+    --ink:         #E7ECF3;
+    --ink-2:       #A3AFC0;
+    --ink-3:       #6F7C8E;
+    --line:        #2A323E;
+    --line-2:      #222933;
+    --accent:      #7FA6DC;
+    --accent-soft: #1B2635;
+    --measure:     #D6A54F;
+    --measure-soft:#2A2317;
+    --good:        #6FBE94;
+    --good-soft:   #16261E;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: var(--sans);
+    font-size: 17px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px 120px;
+  }
+
+  /* ---------- gezinme ---------- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: color-mix(in srgb, var(--ground) 92%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 10px 24px;
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  nav a {
+    flex: none;
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .02em;
+    color: var(--ink-2);
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 5px;
+    white-space: nowrap;
+  }
+  nav a:hover { background: var(--surface-2); color: var(--ink); }
+  nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+  /* ---------- başlık ---------- */
+  header { padding: 64px 0 40px; }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 12px;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 14px;
+  }
+  h1 {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(34px, 6vw, 50px);
+    line-height: 1.1;
+    letter-spacing: -.02em;
+    margin: 0 0 18px;
+    text-wrap: balance;
+  }
+  .lede {
+    font-size: 20px;
+    line-height: 1.55;
+    color: var(--ink-2);
+    max-width: 60ch;
+    margin: 0;
+  }
+
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    overflow: hidden;
+    margin: 36px 0 0;
+  }
+  .stat { background: var(--surface); padding: 16px 18px; }
+  .stat b {
+    display: block;
+    font-family: var(--serif);
+    font-size: 27px;
+    font-weight: 600;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .stat span {
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: .04em;
+    color: var(--ink-3);
+    text-transform: uppercase;
+  }
+
+  /* ---------- bölümler ---------- */
+  section { padding-top: 56px; scroll-margin-top: 60px; }
+  h2 {
+    font-family: var(--serif);
+    font-weight: 600;
+    font-size: 27px;
+    letter-spacing: -.01em;
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+  .sub {
+    color: var(--ink-2);
+    max-width: 62ch;
+    margin: 0 0 26px;
+  }
+  p { max-width: 64ch; }
+
+  /* ---------- ilke kutusu ---------- */
+  .principle {
+    background: var(--accent-soft);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 20px 24px;
+    margin: 0 0 22px;
+  }
+  .principle p { margin: 0; max-width: none; }
+  .principle strong { color: var(--accent); }
+
+  /* ---------- aşama kartları ---------- */
+  .stage {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 22px 24px;
+    margin-bottom: 14px;
+  }
+  .stage-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .num {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--surface);
+    background: var(--accent);
+    border-radius: 4px;
+    padding: 3px 7px;
+    flex: none;
+  }
+  .stage-head h3 {
+    font-family: var(--mono);
+    font-size: 16px;
+    font-weight: 600;
+    margin: 0;
+    color: var(--ink);
+  }
+  .stage-head .role {
+    font-size: 15px;
+    color: var(--ink-2);
+  }
+  .flow {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--ink-2);
+    background: var(--surface-2);
+    border-radius: 6px;
+    padding: 9px 12px;
+    margin-bottom: 12px;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  .flow b { color: var(--ink); font-weight: 600; }
+  .stage p { margin: 0 0 12px; }
+  .stage p:last-child { margin-bottom: 0; }
+  .keyidea {
+    font-size: 15.5px;
+    border-top: 1px solid var(--line-2);
+    padding-top: 12px;
+    color: var(--ink-2);
+  }
+  .keyidea b { color: var(--ink); }
+
+  code {
+    font-family: var(--mono);
+    font-size: .88em;
+    background: var(--surface-2);
+    padding: 2px 5px;
+    border-radius: 4px;
+  }
+  .stage .flow code { background: none; padding: 0; }
+
+  /* ---------- class kartları ---------- */
+  .classes { display: grid; gap: 14px; }
+  .cls {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 20px 24px;
+  }
+  .cls h3 {
+    font-family: var(--mono);
+    font-size: 17px;
+    margin: 0 0 4px;
+  }
+  .cls .where {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--ink-3);
+    margin: 0 0 12px;
+  }
+  .cls p { margin: 0 0 10px; }
+  .cls p:last-child { margin-bottom: 0; }
+
+  /* ---------- tablo ---------- */
+  .tablebox {
+    overflow-x: auto;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+  }
+  table { border-collapse: collapse; width: 100%; font-size: 15.5px; }
+  th, td { text-align: left; padding: 12px 16px; border-bottom: 1px solid var(--line-2); }
+  th {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    color: var(--ink-3);
+    font-weight: 600;
+    background: var(--surface-2);
+  }
+  tr:last-child td { border-bottom: none; }
+  td code { font-size: .85em; }
+  .num-col { font-variant-numeric: tabular-nums; }
+
+  /* ---------- ölçüm rozetleri ---------- */
+  .rule {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--measure);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin-bottom: 12px;
+  }
+  .rule h4 {
+    font-family: var(--sans);
+    font-size: 16.5px;
+    font-weight: 600;
+    margin: 0 0 6px;
+  }
+  .rule p { margin: 0; font-size: 15.5px; color: var(--ink-2); }
+  .rule .evidence {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--measure);
+    background: var(--measure-soft);
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-top: 8px;
+  }
+
+  .win {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--good);
+    background: var(--good-soft);
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+
+  hr {
+    border: none;
+    border-top: 1px solid var(--line);
+    margin: 0;
+  }
+
+  .footnote {
+    font-size: 15px;
+    color: var(--ink-3);
+    max-width: 64ch;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#ilke">Temel ilke</a>
+    <a href="#hat">Boru hattı</a>
+    <a href="#classlar">Class'lar</a>
+    <a href="#kural">Değişmez kural</a>
+    <a href="#olcum">Ölçüm araçları</a>
+    <a href="#teshis">Teşhis</a>
+    <a href="#kurallar">Öğrenilen kurallar</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header>
+    <p class="eyebrow">Mimari — 3 Eylül 2026</p>
+    <h1>Belge Chatbotu Mimarisi</h1>
+    <p class="lede">
+      Şirket belgelerini yükleyip içinde soru sorabilen, tamamen yerel çalışan
+      bir RAG sistemi. Bu sayfa, şu ana kadar kurduğumuz her parçayı tek tek anlatır.
+    </p>
+
+    <div class="stats">
+      <div class="stat"><b>12</b><span>modül</span></div>
+      <div class="stat"><b>2</b><span>class</span></div>
+      <div class="stat"><b>71</b><span>fonksiyon</span></div>
+      <div class="stat"><b>271</b><span>indeksli parça</span></div>
+      <div class="stat"><b>%100</b><span>hit@5</span></div>
+    </div>
+  </header>
+
+  <hr>
+
+  <!-- ================= TEMEL İLKE ================= -->
+  <section id="ilke">
+    <h2>Temel ilke</h2>
+    <p class="sub">Her şeyden önce gelen tek karar. Diğer her şey bundan türedi.</p>
+
+    <div class="principle">
+      <p>
+        <strong>Boru hattının her adımı, diske okunabilir bir JSON bırakır.</strong>
+        Cevap kötü çıktığında hangi adımın bozduğunu tahmin etmeyiz — bakarız.
+      </p>
+    </div>
+
+    <p>
+      Önceki denemede boru hattı çalışıyordu ama cevaplar tatmin etmiyordu ve sorunun
+      chunk'lamada mı prompt'ta mı olduğu tespit edilemiyordu. Çünkü aradaki adımlar
+      görünmüyordu.
+    </p>
+    <p>
+      Bu yüzden her aşama <code>data/dokum/&lt;belge&gt;/</code> altına numaralı bir
+      dosya yazar: <code>01_parse.json</code>, <code>02_temizlik.json</code>,
+      <code>03_chunk.json</code>, <code>04_embed.json</code>, <code>05_index.json</code>.
+      Numaralar teşhis sırasıdır.
+    </p>
+  </section>
+
+  <!-- ================= BORU HATTI ================= -->
+  <section id="hat">
+    <h2>Boru hattı</h2>
+    <p class="sub">
+      Belge yüklendiğinde sırayla çalışan altı aşama. Her kart tek başına okunabilir —
+      istediğin yerde durabilirsin.
+    </p>
+
+    <div class="stage">
+      <div class="stage-head">
+        <span class="num">01</span>
+        <h3>parse.py</h3>
+        <span class="role">Belgeyi satırlara ayırır</span>
+      </div>
+      <div class="flow"><b>PDF / TXT / MD</b> &rarr; satır listesi <code>[metin, sayfa, punto, kalınlık, char_start]</code></div>
+      <p>
+        PyMuPDF ile her satırın metnini, font boyutunu, kalınlık oranını ve sayfadaki
+        konumunu çıkarır. <code>pypdf</code> yerine PyMuPDF seçilmesinin tek sebebi bu:
+        font ve koordinat verisi olmadan başlık tespiti yapılamaz.
+      </p>
+      <p class="keyidea">
+        <b>Kilit fikir:</b> Tam metni ayrı çıkarıp satırları içinde aramıyoruz — tam metni
+        <b>satırlardan kuruyoruz</b>. Offset bu yüzden kayamaz.
+      </p>
+    </div>
+
+    <div class="stage">
+      <div class="stage-head">
+        <span class="num">02</span>
+        <h3>clean.py</h3>
+        <span class="role">Header ve footer'ı ayıklar</span>
+      </div>
+      <div class="flow">satırlar &rarr; <b>temizlenmiş satırlar</b> + silinme sebepleri</div>
+      <p>
+        Bir satır ancak <b>iki şart birden</b> doğruysa silinir: imzası sayfaların en az
+        yarısında geçiyor <em>ve</em> sayfanın kenarından kesintisiz uzanan bir dizinin parçası.
+      </p>
+      <p class="keyidea">
+        <b>Kilit fikir:</b> Asimetrik risk. Gürültüyü kaçırmak kurtarılabilir; gerçek içeriği
+        silmek kurtarılamaz. Bu yüzden temizleyici muhafazakârdır — emin değilse dokunmaz.
+      </p>
+    </div>
+
+    <div class="stage">
+      <div class="stage-head">
+        <span class="num">03</span>
+        <h3>structure.py</h3>
+        <span class="role">Başlıkları ve birim sınırlarını bulur</span>
+      </div>
+      <div class="flow">satırlar &rarr; satırlar + <code>is_heading</code>, <code>level</code>, <code>chain</code>, <code>is_boundary</code></div>
+      <p>
+        En büyük modül (380 satır) ve en çok hata bulunan yer. İki farklı şeyi ayırt eder:
+      </p>
+      <div class="tablebox" style="margin-bottom:12px">
+        <table>
+          <tr>
+            <th style="width:32%">Kavram</th><th>Ne yapar</th>
+          </tr>
+          <tr>
+            <td><b>Başlık</b> (heading)</td>
+            <td>Chunk'a bağlamını verir. Başlık zincirine girer.</td>
+          </tr>
+          <tr>
+            <td><b>Sınır</b> (boundary)</td>
+            <td>Yeni bir birim başlıyor (MADDE 6, Article II). Zincire girmez, ama <b>katı bölme noktasıdır</b>.</td>
+          </tr>
+        </table>
+      </div>
+      <p class="keyidea">
+        <b>Kilit fikir:</b> <code>MADDE 1 –</code> bir başlık değil, gövdenin başlangıcıdır.
+        Başlık onun üstündeki kısa kalın satırdır ("Amaç ve kapsam"). Bunları karıştırmak,
+        önceki projenin bozuk başlık zincirinin sebebiydi.
+      </p>
+    </div>
+
+    <div class="stage">
+      <div class="stage-head">
+        <span class="num">04</span>
+        <h3>chunk.py</h3>
+        <span class="role">Parçalara böler</span>
+      </div>
+      <div class="flow">satırlar + yapı &rarr; <b>chunk listesi</b> <code>[metin, başlık, birim, char aralığı]</code></div>
+      <p>
+        Sınırı yapı belirler, karakter sayısı değil. Karakter hedefi yalnızca
+        "ne zaman bölmeye başlayalım" sorusunu cevaplar; "nerede bölelim" sorusunu
+        başlıklar ve MADDE sınırları cevaplar.
+      </p>
+      <p class="keyidea">
+        <b>Kilit fikir:</b> Zincir asla yalan söylemez. Bir chunk iki bölüme yayılırsa
+        başlığı ikisinin <b>ortak atasına</b> düşer — kapsadığı her şey için doğru,
+        hiçbir şey için yanıltıcı olur.
+      </p>
+    </div>
+
+    <div class="stage">
+      <div class="stage-head">
+        <span class="num">05</span>
+        <h3>embed.py</h3>
+        <span class="role">Parçaları vektöre çevirir</span>
+      </div>
+      <div class="flow">chunk &rarr; Ollama <code>/api/embed</code> (bge-m3) &rarr; <b>1024 boyutlu vektör</b></div>
+      <p>
+        Gömülen metin chunk'ın metni <em>değildir</em> — başına başlık zinciri eklenir.
+        "Bu süre 20 iş günüdür" tek başına "staj süresi" sorgusuna zayıf eşleşir;
+        içinde "staj" kelimesi bile geçmez.
+      </p>
+      <p class="keyidea">
+        <b>Kilit fikir:</b> Sorgu ve belge <b>aynı yoldan</b> geçer. Ayrı bir "sorgu gömücüsü"
+        yok — ayrı yollar açmak, ileride birinin sessizce değişmesi demektir.
+      </p>
+    </div>
+
+    <div class="stage">
+      <div class="stage-head">
+        <span class="num">06</span>
+        <h3>store.py</h3>
+        <span class="role">ChromaDB'ye yazar</span>
+      </div>
+      <div class="flow">vektör + metin + metadata &rarr; <b>ChromaDB</b> (kosinüs)</div>
+      <p>
+        Belge kimliği dosya adı değil, <b>içeriğin sha256'sı</b>. İki sonucu var: aynı belge
+        ikinci kez yüklenirse üzerine yazılır (kopya olmaz), ve aynı adlı farklı iki belge
+        çakışmaz.
+      </p>
+      <p class="keyidea">
+        <b>Kilit fikir:</b> Dosya adına dayalı kimlikte ikinci belge birincinin üzerine yazar
+        ve kullanıcı <b>hiçbir hata görmez</b> — sessiz veri kaybı, hata türlerinin en pahalısı.
+      </p>
+    </div>
+
+    <div class="stage" style="border-color:var(--accent)">
+      <div class="stage-head">
+        <span class="num" style="background:var(--measure)">S</span>
+        <h3>search.py</h3>
+        <span class="role">Sorgu tarafı — her soruda çalışır</span>
+      </div>
+      <div class="flow">soru &rarr; dense + BM25 &rarr; <b>RRF</b> &rarr; çeşitlilik kotası &rarr; 5 parça</div>
+      <p>
+        İki arama birden yapılır. Dense embedding <em>anlam</em> yakalar; BM25 <em>birebir terim</em>
+        yakalar. <code>İD.PRO.01</code> gibi kodlar anlam taşımaz, dizgi olarak eşleşmeleri gerekir.
+      </p>
+      <p class="keyidea">
+        <b>Kilit fikir:</b> Çeşitlilik kotası. "ALES puan sınırı" sorusunun cevabı üç ayrı
+        programda farklı. Kota olmadan beş parçanın beşi de tek bölümden gelir ve model
+        <b>tek cevap varmış gibi</b> yazar — birleştiremediği için değil, malzemeyi hiç görmediği için.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= CLASS'LAR ================= -->
+  <section id="classlar">
+    <h2>Class'lar — hepsi bu ikisi</h2>
+    <p class="sub">
+      12 modülde toplam 2 class var. Bu bir eksiklik değil, bilinçli bir karar.
+    </p>
+
+    <div class="principle">
+      <p>
+        <strong>Kural:</strong> Aşamalar arası veri düz <code>dict</code>.
+        Class sadece gerçek <em>state</em> varsa — ya da kütüphane zorunlu kılıyorsa.
+      </p>
+    </div>
+
+    <div class="classes">
+      <div class="cls">
+        <h3>BM25</h3>
+        <p class="where">app/search.py &middot; ~50 satır</p>
+        <p>
+          Sözcük tabanlı arama indeksi. <b>Class olmasının sebebi gerçek state:</b> indeks
+          bir kez kurulur (her belgeyi tokenlara ayırır, terim frekanslarını ve IDF'i hesaplar),
+          sonra çok kez sorgulanır. Bu veriyi her sorguda yeniden hesaplamak israf olurdu.
+        </p>
+        <p>
+          Harici paket kullanılmadı — formül 40 satır ve bir bağımlılık daha eklemeye değmez.
+        </p>
+      </div>
+
+      <div class="cls">
+        <h3>EmbeddingError</h3>
+        <p class="where">app/embed.py &middot; 2 satır</p>
+        <p>
+          Bir hata tipi. Ollama kapalıyken oluşan hata, ağ kütüphanesinin içinden anlaşılmaz
+          bir bağlantı hatası olarak geliyordu — kod hatası gibi görünüyordu.
+        </p>
+        <p>
+          Bu class onu <em>"Ollama'ya ulaşılamadı. 'ollama serve' çalışıyor mu?"</em>
+          mesajına çevirir. Yapacak şeyi söyleyen hata, hatanın kendisinden değerlidir.
+        </p>
+      </div>
+    </div>
+
+    <p style="margin-top:22px" class="footnote">
+      Karşılaştırma: önceki denemede 6592 satırda <b>32 class</b> vardı ve 21'i saf veri
+      taşıyıcıydı — aynı kavram her aşamada yeniden sarmalanıyordu
+      (<code>TextLine</code>&rarr;<code>CleanLine</code>, <code>Hit</code>&rarr;<code>SparseHit</code>&rarr;<code>Result</code>).
+      O kodun çoğu iş yapmıyor, alanları bir kutudan diğerine taşıyordu — ve her biri JSON
+      dökümü için ayrı bir dönüştürücü istiyordu.
+    </p>
+  </section>
+
+  <!-- ================= DEĞİŞMEZ KURAL ================= -->
+  <section id="kural">
+    <h2>Değişmez kural</h2>
+    <p class="sub">Projedeki tek pazarlıksız şey. Her aşamada test edilir.</p>
+
+    <div class="principle">
+      <p style="font-family:var(--mono);font-size:15px">
+        temiz_metin[chunk.char_start : chunk.char_end] == chunk.text
+      </p>
+    </div>
+
+    <p>
+      Bu kural tesadüf değil, tasarım. Chunk'ları offset biriktirerek üretmiyoruz;
+      metni <b>dilimleyerek</b> üretiyoruz. Dolayısıyla kural tanım gereği doğru —
+      bozulması ancak bir hata sonucu mümkün, ve test onu anında yakalar.
+    </p>
+    <p>
+      Neden önemli: modelin verdiği alıntının belgede <em>gerçekten</em> olup olmadığını
+      buradan doğruluyoruz. Alıntı doğrulaması, "uydurmadı mı" sorusunun tek deterministik
+      cevabı.
+    </p>
+    <p>
+      <span class="win">12 belgenin 12'sinde geçiyor</span>
+    </p>
+  </section>
+
+  <!-- ================= ÖLÇÜM ================= -->
+  <section id="olcum">
+    <h2>Ölçüm araçları</h2>
+    <p class="sub">
+      "İyi görünüyor" demek yerine sayı vermek için. Her değişiklikten sonra çalıştırılır.
+    </p>
+
+    <div class="stage">
+      <div class="stage-head">
+        <h3>kalite.py</h3>
+        <span class="role">Chunk kalite raporu</span>
+      </div>
+      <p>
+        Gözle bakınca "yanlış" dediğimiz şeyleri makineyle sayar: bir chunk'ta iki ayrı
+        madde var mı, gövdeden sonra başlık gömülü mü, chunk cümle ortasından mı başlıyor.
+      </p>
+      <div class="flow"><code>python -m app.kalite --hepsi</code></div>
+      <p class="keyidea">
+        Ağır ihlal sayısı <b>145 &rarr; 35</b>. İki ana belgede (<code>8.5.22756</code>,
+        <code>staj_yonergesi</code>) MADDE ihlali <b>sıfır</b>.
+      </p>
+    </div>
+
+    <div class="stage">
+      <div class="stage-head">
+        <h3>eval.py</h3>
+        <span class="role">Altın set — getirme ölçümü</span>
+      </div>
+      <p>
+        11 soru, her biri bir kategoriyi temsil ediyor: liste parçası, çok durumlu,
+        madde atfı, künye, çok dilli, sözleşme. Her beklenen dizginin korpusta gerçekten
+        var olduğu tek tek doğrulandı.
+      </p>
+      <div class="flow"><code>python -m app.eval</code></div>
+      <p class="keyidea">
+        <span class="win">hit@5: 11/11 &middot; MRR 0.848</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= TEŞHİS ================= -->
+  <section id="teshis">
+    <h2>Cevap kötü çıkarsa nereye bakılır</h2>
+    <p class="sub">
+      Ezberlemene gerek yok — dosyalar zaten bu sırayla numaralı.
+    </p>
+
+    <div class="tablebox">
+      <table>
+        <tr>
+          <th style="width:34%">Bak</th>
+          <th style="width:38%">Ne görürsün</th>
+          <th>Sorun nerede</th>
+        </tr>
+        <tr>
+          <td><code>03_chunk.json</code></td>
+          <td>Chunk cümle ortasından kesilmiş</td>
+          <td><b>Chunking</b></td>
+        </tr>
+        <tr>
+          <td>sorgu dökümü &rarr; RRF</td>
+          <td>Doğru parça ilk 5'te yok</td>
+          <td><b>Retrieval</b></td>
+        </tr>
+        <tr>
+          <td>&rarr; bağlama girenler</td>
+          <td>Doğru parça var ama bağlama girmemiş</td>
+          <td><b>Bağlam bütçesi</b></td>
+        </tr>
+        <tr>
+          <td>&rarr; tam prompt</td>
+          <td>Bağlamda bilgi var, cevap yine kötü</td>
+          <td><b>Prompt veya model</b></td>
+        </tr>
+        <tr>
+          <td>&rarr; ham çıktı</td>
+          <td>Model doğru üretmiş, biz bozmuşuz</td>
+          <td><b>Post-processing</b></td>
+        </tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= ÖĞRENİLEN KURALLAR ================= -->
+  <section id="kurallar">
+    <h2>Ölçümden doğan kurallar</h2>
+    <p class="sub">
+      Hiçbiri önceden tasarlanmadı. Her biri önce bir hata olarak görüldü, sonra kural oldu.
+    </p>
+
+    <div class="rule">
+      <h4>Liste madde işaretiyle başlayan satır başlık olamaz</h4>
+      <p>
+        Yönetmelikte "(Mülga:…)" notu kalın basılmış. "Kalınsa başlıktır" kuralı onu başlık
+        sanıyor ve tanım listesinin başlığı <code>&gt; e) (Mülga:…)</code> oluyordu.
+      </p>
+      <span class="evidence">kalınlık oranı 0.929 — ölçüldü</span>
+    </div>
+
+    <div class="rule">
+      <h4>Punto eşiği mutlak fark değil, oran</h4>
+      <p>
+        Bir belgenin sonundaki revizyon tablosu 12.0pt, gövde 11.04pt. Mutlak eşikle tablonun
+        35 hücresi başlık sanıldı; chunk'lar paramparça oldu. Oran ölçekten bağımsız —
+        11&rarr;13pt de 22&rarr;26pt de aynı kuralla çalışır.
+      </p>
+      <span class="evidence">ortanca chunk 66 &rarr; 432 karakter</span>
+    </div>
+
+    <div class="rule">
+      <h4>Yapısal birim sınırı katı, boyut esnek</h4>
+      <p>
+        Bir chunk'ta iki ayrı madde bulunursa chunk'ın kimliği ikincisi için yanlış olur.
+        MADDE 5'in sonu ile MADDE 6'nın başı asla aynı parçada olamaz.
+      </p>
+      <span class="evidence">ağır ihlal 145 &rarr; 35</span>
+    </div>
+
+    <div class="rule">
+      <h4>Küçük chunk'ın iki farklı sebebi vardır</h4>
+      <p>
+        Ya bölümü küçüktür (tam bölüm), ya bölünmenin artığıdır. Tam bölümler birleşebilir;
+        artıklar bir sonraki bölümle birleşemez — yoksa chunk'ın ortasına başlık gömülür.
+      </p>
+      <span class="evidence">bu ayrım olmadan 27 tane 100 karakterlik işe yaramaz parça</span>
+    </div>
+
+    <div class="rule">
+      <h4>Künye chunk'ı ne içerdiğini söylemeli</h4>
+      <p>
+        Temizlik header'ı silince doküman numarası korpustan tamamen çıkıyor. Sentetik künye
+        chunk'ı bunu geri getirir — ama sadece değerleri listelerse ("İD.PRO.01") kullanıcının
+        "doküman numarası nedir" sorgusuyla eşleşmez.
+      </p>
+      <span class="evidence">hit@5 10/11 &rarr; 11/11</span>
+    </div>
+
+    <div class="rule">
+      <h4>Başka bir projenin ölçümü devralınmaz</h4>
+      <p>
+        Referans projede hibrit arama MRR'ı 0.802&rarr;0.885 çıkarıyordu. Bizim korpusta
+        dense <em>tek başına</em> daha iyi MRR veriyor — çünkü bizim embedding metnimiz başlık
+        zincirini taşıyor. Hibrit yine de tutuldu, ama artık gerekçesi farklı: birebir kod
+        aramasında belirgin kazanç.
+      </p>
+      <span class="evidence">dense 0.894 &middot; hibrit 0.848 &middot; kod sorgusu 2.0 &rarr; 1.0</span>
+    </div>
+  </section>
+
+  <hr style="margin-top:56px">
+
+  <section style="padding-top:28px">
+    <p class="footnote">
+      Bu sayfa 3 Eylül 2026 itibarıyla A1–A6 adımlarını kapsar. Sırada B1 var:
+      cevap üretimi — <code>alintilar</code> birebir, <code>cevap</code> tam cümle,
+      ve iki aşamalı deterministik doğrulama.
+    </p>
+  </section>
+
+</div>

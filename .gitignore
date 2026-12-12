@@ -1,0 +1,27 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+data/uploads/
+data/dokum/
+data/chroma/
+.DS_Store
+
+# Kişisel teslimler — şirket bilgisi içerir, açık depoda yeri yok
+STAJ_RAPORU.md
+
+# Projeye ait OLMAYAN, klasöre sonradan düşmüş dosyalar.
+# (.gitignore satır sonu yorumu desteklemez; yorumlar ayrı satırda.)
+# output/ : CV PDF'leri — kişisel
+# tmp/    : CV üretim artıkları ve başka projelerin dosyaları
+output/
+tmp/
+
+# Hangi belgelerin yüklü olduğunun kaydı — makineye özel çalışma zamanı durumu
+data/belgeler.json
+
+# Henüz tamamlanmamış ölçüm çıktısı
+data/olcum/sema_dallar.txt
+
+# Yerel geliştirme aracı yapılandırması
+.claude/

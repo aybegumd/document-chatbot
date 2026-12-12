@@ -1,0 +1,543 @@
+/* ==========================================================================
+   Tasarım belirteçleri
+   Tek vurgu rengi, keskin köşeler, gölge yerine ince çizgi. Bütün renk ve
+   ölçüler burada; bileşenler yalnızca bunları kullanır, böylece görünümü
+   değiştirmek tek dosyada kalır.
+   ========================================================================== */
+
+:root {
+  --vurgu: #e0421f;
+  --vurgu-koyu: #b8341780;
+  --vurgu-soluk: #fdefeb;
+
+  --metin: #17171a;
+  --metin-ikincil: #5c5c60;
+  --metin-soluk: #93938d;
+
+  --zemin: #f4f4f2;
+  --yuzey: #ffffff;
+  --cizgi: #d9d9d4;
+  --cizgi-soluk: #e8e8e4;
+
+  --bosluk: 16px;
+  --yazi: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Helvetica,
+    Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--yazi);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--metin);
+  background: var(--zemin);
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font: inherit; color: inherit; cursor: pointer; }
+button:disabled { cursor: default; }
+
+/* ------------------------------------------------------------- iskelet --- */
+
+.uygulama {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--yuzey);
+}
+
+.ust-serit {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 28px;
+  border-bottom: 1px solid var(--cizgi);
+  flex: none;
+}
+
+.marka {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.marka i {
+  width: 13px;
+  height: 13px;
+  background: var(--vurgu);
+  display: block;
+}
+
+.ust-bilgi {
+  font-size: 13px;
+  color: var(--metin-soluk);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.ust-bilgi b { color: var(--metin-ikincil); font-weight: 500; }
+
+.govde {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  min-height: 0;
+}
+
+/* --------------------------------------------------------- sol panel ----- */
+
+.panel {
+  border-right: 1px solid var(--cizgi);
+  background: var(--zemin);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.birak-alani {
+  margin: var(--bosluk);
+  padding: 26px 18px;
+  border: 1px dashed var(--cizgi);
+  background: var(--yuzey);
+  text-align: center;
+  transition: border-color 0.12s, background 0.12s;
+  flex: none;
+}
+
+.birak-alani.uzerinde {
+  border-color: var(--vurgu);
+  background: var(--vurgu-soluk);
+}
+
+.birak-alani svg { color: var(--vurgu); }
+
+.birak-alani p {
+  margin: 10px 0 14px;
+  font-size: 14px;
+  color: var(--metin-ikincil);
+}
+
+.birak-alani small {
+  display: block;
+  margin-top: 12px;
+  font-size: 11.5px;
+  color: var(--metin-soluk);
+  letter-spacing: 0.02em;
+}
+
+.dugme {
+  border: 1px solid var(--metin);
+  background: var(--yuzey);
+  padding: 7px 16px;
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.dugme:hover { background: var(--metin); color: var(--yuzey); }
+
+.liste-basligi {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px var(--bosluk) 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: var(--metin-soluk);
+  flex: none;
+}
+
+.liste-basligi button {
+  border: 0;
+  background: none;
+  padding: 0;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--vurgu);
+}
+.liste-basligi button:hover { text-decoration: underline; }
+
+.belgeler { overflow-y: auto; flex: 1; padding-bottom: var(--bosluk); }
+
+.belge {
+  display: grid;
+  /* Son sütun İKİ düğme: içindekiler ve sil. Anahat açılınca tam satır
+     kaplayan bir blok olarak altta akar (grid-column: 1 / -1). */
+  grid-template-columns: auto auto 1fr auto auto;
+  align-items: start;
+  gap: 10px;
+  padding: 12px var(--bosluk);
+  border-top: 1px solid var(--cizgi-soluk);
+}
+.belge:hover { background: #ebebe8; }
+.belge.hazir-degil { color: var(--metin-soluk); }
+
+.belge input[type="checkbox"] {
+  appearance: none;
+  width: 17px;
+  height: 17px;
+  margin: 3px 0 0;
+  border: 1px solid var(--cizgi);
+  background: var(--yuzey);
+  display: grid;
+  place-content: center;
+}
+.belge input[type="checkbox"]:checked {
+  background: var(--vurgu);
+  border-color: var(--vurgu);
+}
+.belge input[type="checkbox"]:checked::after {
+  content: "";
+  width: 9px;
+  height: 5px;
+  border: 2px solid #fff;
+  border-top: 0;
+  border-right: 0;
+  transform: rotate(-45deg) translate(1px, -1px);
+}
+.belge input[type="checkbox"]:disabled { opacity: 0.45; }
+
+.belge .simge { color: var(--metin-soluk); margin-top: 2px; }
+
+.belge .ad {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  /* Uzun kurumsal dosya adları paneli boğmasın: en fazla iki satır, gerisi
+     üç nokta. Tam ad title ile erişilebilir kalıyor. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: break-all;
+}
+.belge.hazir-degil .ad { font-weight: 500; }
+
+.belge .meta {
+  font-size: 11.5px;
+  color: var(--metin-soluk);
+  letter-spacing: 0.02em;
+}
+
+.belge .sil {
+  border: 0;
+  background: none;
+  padding: 0 2px;
+  color: var(--metin-soluk);
+  font-size: 17px;
+  line-height: 1;
+  opacity: 0;
+}
+.belge:hover .sil { opacity: 1; }
+.belge .sil:hover { color: var(--vurgu); }
+
+.durum-cizgisi { color: var(--vurgu); font-size: 11.5px; font-weight: 600; }
+
+.ilerleme {
+  height: 2px;
+  background: var(--cizgi);
+  margin-top: 5px;
+  overflow: hidden;
+}
+.ilerleme i {
+  display: block;
+  height: 100%;
+  width: 40%;
+  background: var(--vurgu);
+  animation: kayan 1.15s ease-in-out infinite;
+}
+@keyframes kayan {
+  0%   { transform: translateX(-100%); }
+  100% { transform: translateX(250%); }
+}
+
+.bos-liste {
+  padding: 22px var(--bosluk);
+  font-size: 13px;
+  color: var(--metin-soluk);
+  line-height: 1.6;
+}
+
+/* ----------------------------------------------------------- sohbet ------ */
+
+/* flex:1 şart — sohbet, kapsayıcısının tamamını doldurmalı ki girdi alanı
+   dipte kalsın. Eskiden karşılama metninin yüksekliği bunu tesadüfen
+   sağlıyordu; o metin kaldırılınca girdi kutusu başlığın altına tırmandı. */
+.sohbet { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+
+.sohbet-basligi {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px 28px;
+  border-bottom: 1px solid var(--cizgi);
+  flex: none;
+}
+.sohbet-basligi h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+.sohbet-basligi button {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--vurgu);
+  font-weight: 600;
+  font-size: 13.5px;
+}
+.sohbet-basligi button:hover { text-decoration: underline; }
+.sohbet-basligi button:disabled { color: var(--metin-soluk); text-decoration: none; }
+
+.akis { flex: 1; overflow-y: auto; padding: 26px 28px 8px; }
+
+.hosgeldin {
+  height: 100%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  color: var(--metin-soluk);
+}
+.hosgeldin h3 {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--metin);
+  margin: 0;
+}
+
+.mesaj { margin-bottom: 26px; max-width: 780px; }
+
+.rol {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  margin-bottom: 6px;
+}
+.mesaj.sen .rol { color: var(--vurgu); }
+.mesaj.asistan .rol { color: var(--metin-soluk); }
+
+.metin { white-space: pre-wrap; }
+
+.imlec {
+  display: inline-block;
+  width: 7px;
+  height: 15px;
+  background: var(--metin);
+  vertical-align: -2px;
+  margin-left: 1px;
+  animation: yanip-sonme 1s steps(2, start) infinite;
+}
+@keyframes yanip-sonme { to { visibility: hidden; } }
+
+/* ------------------------------------------------------ aşama göstergesi - */
+
+.asama {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--metin-ikincil);
+  font-size: 13.5px;
+}
+
+.donen {
+  width: 12px;
+  height: 12px;
+  border: 2px solid var(--cizgi);
+  border-top-color: var(--vurgu);
+  border-radius: 50%;
+  animation: don 0.7s linear infinite;
+  flex: none;
+}
+@keyframes don { to { transform: rotate(360deg); } }
+
+.asama-detay {
+  margin: 6px 0 0 21px;
+  font-size: 12.5px;
+  color: var(--metin-soluk);
+}
+
+/* --------------------------------------------------------- kaynaklar ----- */
+
+.kaynaklar { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
+
+.rozet {
+  border: 1px solid transparent;
+  background: var(--vurgu-soluk);
+  color: #a8321a;
+  padding: 4px 10px;
+  font-size: 12.5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.rozet:hover { border-color: #f2c9bd; }
+.rozet.acik { border-color: var(--vurgu); }
+.rozet .ok { font-size: 9px; opacity: 0.7; }
+
+.alinti {
+  margin-top: 10px;
+  border-left: 2px solid var(--vurgu);
+  background: var(--zemin);
+  padding: 12px 14px;
+}
+.alinti .yer {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--metin-soluk);
+  margin-bottom: 6px;
+}
+.alinti .yer .dosya { font-weight: 700; }
+.alinti .yer .baslik { font-weight: 400; }
+
+/* Cevabın dayandığı belgeler — sessiz bir dipnot, dikkat çekmemeli. */
+.kaynak-belgeler {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--metin-soluk);
+  opacity: 0.75;
+}
+.alinti blockquote {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--metin-ikincil);
+}
+
+.cekimser {
+  border-left: 2px solid var(--cizgi);
+  padding: 2px 0 2px 14px;
+  color: var(--metin-ikincil);
+}
+.cekimser .sebep {
+  margin-top: 5px;
+  font-size: 12.5px;
+  color: var(--metin-soluk);
+}
+
+.hata-kutusu {
+  border-left: 2px solid var(--vurgu);
+  padding: 2px 0 2px 14px;
+  color: var(--vurgu);
+  font-size: 14px;
+}
+
+.izler {
+  margin-top: 10px;
+  font-size: 11.5px;
+  color: var(--metin-soluk);
+  letter-spacing: 0.02em;
+}
+
+/* ------------------------------------------------------------- girdi ----- */
+
+.girdi-alani {
+  flex: none;
+  border-top: 1px solid var(--cizgi);
+  padding: 14px 28px 20px;
+}
+
+.kapsam {
+  font-size: 12.5px;
+  color: var(--metin-soluk);
+  margin-bottom: 9px;
+}
+.kapsam b { color: var(--metin-ikincil); font-weight: 600; }
+
+.girdi { display: flex; gap: 10px; align-items: stretch; }
+
+.girdi textarea {
+  flex: 1;
+  border: 1px solid var(--cizgi);
+  background: var(--yuzey);
+  padding: 11px 14px;
+  font: inherit;
+  font-size: 14.5px;
+  resize: none;
+  max-height: 160px;
+  color: var(--metin);
+}
+.girdi textarea:focus { outline: none; border-color: var(--metin); }
+.girdi textarea::placeholder { color: var(--metin-soluk); }
+
+.gonder {
+  border: 0;
+  background: var(--vurgu);
+  color: #fff;
+  width: 46px;
+  flex: none;
+  display: grid;
+  place-content: center;
+  font-size: 17px;
+}
+.gonder:hover:not(:disabled) { background: #c4381a; }
+.gonder:disabled { background: var(--cizgi); color: var(--metin-soluk); }
+
+.uyari {
+  margin: 0 0 10px;
+  border-left: 2px solid var(--vurgu);
+  background: var(--vurgu-soluk);
+  padding: 9px 12px;
+  font-size: 13px;
+  color: #a8321a;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.uyari button { border: 0; background: none; padding: 0; color: inherit; opacity: 0.6; }
+.uyari button:hover { opacity: 1; }
+
+/* --------------------------------------------------------- dar ekran ----- */
+
+@media (max-width: 860px) {
+  .govde { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  .panel { border-right: 0; border-bottom: 1px solid var(--cizgi); max-height: 42vh; }
+  .akis, .girdi-alani, .sohbet-basligi, .ust-serit { padding-left: 16px; padding-right: 16px; }
+}
+
+/* --- belge anahatı ---------------------------------------------------- */
+.anahat {
+  grid-column: 1 / -1;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--cizgi-soluk);
+  font-size: 12px;
+}
+.anahat-baslik {
+  color: var(--metin-soluk);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 10px;
+  margin: 6px 0 4px;
+}
+.ornek-soru {
+  display: block;
+  width: 100%;
+  text-align: left;
+  margin: 3px 0;
+  padding: 5px 8px;
+  border: 1px solid var(--cizgi);
+  background: var(--yuzey);
+  color: inherit;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.ornek-soru:hover { border-color: var(--vurgu); color: var(--vurgu); }
+.anahat-liste {
+  margin: 0;
+  padding-left: 18px;
+  max-height: 220px;
+  overflow-y: auto;
+  color: var(--metin-soluk);
+}
+.anahat-liste li { margin: 2px 0; }
+.anahat-liste b { color: var(--metin); font-weight: 600; }
+.anahat-sayfa { float: right; opacity: 0.6; }
