@@ -28,5 +28,4 @@ bir belge adı karartılmıştır — o belge kamuya açık değil.
 >
 > Stack: Python · PyMuPDF · ChromaDB · Ollama (bge-m3 + qwen3:4b-instruct) ·
 > FastAPI + SSE · React + Vite. Runs entirely offline on an 8 GB laptop.
-
 ```
