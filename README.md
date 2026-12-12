@@ -7,6 +7,12 @@ makineden çıkmaz.
 Temel ilke: sistem uydurmaz. Bilmiyorsa "bulamadım" der, bildiğinde de
 **nereden bildiğini gösterir.**
 
+![Arayüz: çok durumlu bir soruya sayfa ve madde atıflı cevap](docs/ekran.png)
+
+Yukarıdaki cevap tek bir eşik değil, fakülte ve bölüme göre **dört ayrı
+durum** içeriyor; her biri geldiği sayfaya ve maddeye bağlı. Soldaki listede
+bir belge adı karartılmıştır — o belge kamuya açık değil.
+
 > **In English** — A fully local RAG chatbot for institutional documents
 > (Turkish regulations, procedures, contracts). Hybrid retrieval combines dense
 > embeddings with two BM25 indexes (body and headings) fused by RRF; chunking is
