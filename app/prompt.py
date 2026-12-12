@@ -24,26 +24,15 @@ from app.search import takip_sorusu_mu
 
 ABSTAIN = "Belgelerde bu bilgiyi bulamadım."
 
-def _sema() -> dict:
-    """Çıktı şeması. Alan SIRASI üretim sırasıdır: model önce kanıtı toplar,
-    sonra (açıksa) her değeri koşuluna ve maddesine bağlar, en son düzyazıyı
-    yazar."""
-    alanlar = {"alintilar": {"type": "array", "items": {"type": "string"}}}
-    if config.SEMA_DALLAR:
-        alanlar["dallar"] = {
-            "type": "array",
-            "items": {"type": "object", "properties": {
-                "kosul": {"type": "string"},
-                "deger": {"type": "string"},
-                "madde": {"type": "string"}},
-                "required": ["kosul", "deger", "madde"]}}
-    alanlar["yeterli_bilgi"] = {"type": "boolean"}
-    alanlar["cevap"] = {"type": "string"}
-    return {"type": "object", "properties": alanlar,
-            "required": list(alanlar)}
-
-
-ANSWER_SCHEMA = _sema()
+# Alan SIRASI üretim sırasıdır: model önce kanıtı toplar, en son düzyazıyı
+# yazar — böylece cevap, kendi topladığı alıntıların üstüne kurulur.
+ANSWER_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "alintilar": {"type": "array", "items": {"type": "string"}},
+        "yeterli_bilgi": {"type": "boolean"},
+        "cevap": {"type": "string"}},
+    "required": ["alintilar", "yeterli_bilgi", "cevap"]}
 
 # Güvenlik kuralı ölçüldü: enjeksiyonu engelliyor, kaliteye maliyeti sıfır.
 # Testi: data/uploads/test_enjeksiyon.md
@@ -173,26 +162,7 @@ _V2 = """3. "cevap": Kullanıcının okuyacağı metin.
 
 SURUMLER = {"v1": _V1, "v2": _V2}
 
-# Şemaya "dallar" eklendiğinde alan numaraları kayar; metin tek yerden
-# düzeltilir ki _V1 gövdesine dokunmak gerekmesin (kural bütçesi riski, §8t).
-_DAL_ACIKLAMA = """2. "dallar": Cevapta geçen HER SAYISAL EŞİK için bir kayıt yaz.
-   Her kaydın üç alanı vardır:
-     "kosul"  eşiğin hangi durum için geçerli olduğu, kaynaktaki ifadeyle
-     "deger"  sayının kendisi
-     "madde"  eşiğin ALINDIĞI maddenin adı (örn. "MADDE 17")
-   Koşulu kaynakta yazmayan bir eşik YAZMA. Bir maddenin değerini başka bir
-   koşula bağlama. Cevapta yazdığın her eşik burada da bulunmalıdır.
-
-"""
-
-_govde = _BAS + SURUMLER.get(config.PROMPT_SURUM, _V1)
-if config.SEMA_DALLAR:
-    _govde = (_govde
-              .replace("Üç alan üreteceksin:", "Dört alan üreteceksin:")
-              .replace('3. "cevap"', '4. "cevap"')
-              .replace('2. "yeterli_bilgi"', _DAL_ACIKLAMA + '3. "yeterli_bilgi"'))
-
-SYSTEM_PROMPT = _govde.format(
+SYSTEM_PROMPT = (_BAS + SURUMLER.get(config.PROMPT_SURUM, _V1)).format(
     alinti=config.MAX_ALINTI, abstain=ABSTAIN)
 
 

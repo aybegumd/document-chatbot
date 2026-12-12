@@ -21,7 +21,6 @@ tmp/
 data/belgeler.json
 
 # Henüz tamamlanmamış ölçüm çıktısı
-data/olcum/sema_dallar.txt
 
 # Yerel geliştirme aracı yapılandırması
 .claude/

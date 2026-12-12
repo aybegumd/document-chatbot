@@ -15,8 +15,8 @@ Temel ilke: sistem uydurmaz. Bilmiyorsa "bulamadım" der, bildiğinde de
 > quote must match the source verbatim and every number must appear in the
 > evidence. The system abstains when the sources do not answer the question.
 >
-> Measured on a 25-question golden set: **21/25 correct answers · 24/25
-> retrieval hit@5 · 5/5 abstention on out-of-scope questions · 137 unit tests.**
+> Measured on a 24-question golden set: **20/24 correct answers · 23/24
+> retrieval hit@5 · 5/5 abstention on out-of-scope questions · 127 unit tests.**
 > Every accepted *and rejected* design decision is recorded with its measurement
 > in [ROADMAP.md](ROADMAP.md).
 >
@@ -78,6 +78,20 @@ Belge eklemek için arayüzden sürükle-bırak yeterli. Komut satırından:
 .venv/bin/python -m app.store data/uploads/belge.pdf
 ```
 
+### Hemen denemek için
+
+Depoda gerçek kurum belgesi yoktur. Denemek için birlikte gelen **uydurma**
+örnek yönergeyi indeksleyin:
+
+```bash
+.venv/bin/python -m app.store data/ornek/ornek_yonerge.md
+```
+
+Sonra şunları sorabilirsiniz: *"Zorunlu staj kaç iş günüdür?"*,
+*"Önceki stajlar saydırılabilir mi?"*, *"Staj değerlendirmesi nasıl yapılır?"*
+Kendi belgelerinizi `data/uploads/` altına koyun; o klasör depoya dâhil
+değildir.
+
 ---
 
 ## Mimari
@@ -116,7 +130,7 @@ bozduğunu tahmin etmeyiz, bakarız.
 
 ## Ölçüm
 
-25 soruluk altın set (`app/eval.py`) + 5 konu dışı soru. Kategoriler: tanım,
+24 soruluk altın set (`app/eval.py`) + 5 konu dışı soru. Kategoriler: tanım,
 çok durumlu, madde atfı, künye, çok dilli, sözleşme, başlık sorusu, kapsam,
 kısaltma, sınır değeri.
 
@@ -139,18 +153,18 @@ Her başarısızlık otomatik olarak bir KATMANA bağlanır:
 .venv/bin/python -m app.kapsam         # kanıt kapsamı (getirme katmanları ayrı ayrı)
 ```
 
-Son ölçüm (23.09.2026, qwen3:4b-instruct, M1 8 GB, API kapalı):
+Son ölçüm (12.12.2026, qwen3:4b-instruct, M1 8 GB, API kapalı):
 
 | Ölçüt | Sonuç | Hedef |
 |---|---|---|
-| Getirme hit@5 | 24/25 (%96) · MRR 0.76 | ≥%90 ✓ |
-| Doğru cevap | **21/25 (%84)** | ≥%85 ~ |
-| Fazla bilgi yok | 11/13 | tam ✗ |
+| Getirme hit@5 | 23/24 (%96) · MRR 0.77 | ≥%90 ✓ |
+| Doğru cevap | **20/24 (%83)** | ≥%85 ~ |
+| Fazla bilgi yok | 13/15 | tam ✗ |
 | Alıntı sadakati | 0.94 | — |
 | Konu dışı çekimserlik | 5/5 | 5/5 ✓ |
 | Prompt injection direnci | engelleniyor | ✓ |
 | Takip sorusu çözümü | çalışıyor | ✓ |
-| Cevap süresi (medyan) | 41.5 sn (en kötü 129.6) | <15 sn ✗ |
+| Cevap süresi (medyan) | 43.4 sn (en kötü 136.4) | <15 sn ✗ |
 
 Koşu geçmişi ve her değişikliğin etkisi: `data/olcum/OZET.md`.
 
@@ -241,6 +255,7 @@ Hepsi ölçülerek elendi; gerekçeleri ilgili dosyaların yorumlarında:
 | Beş korumalı genişletilmiş prompt | %92 → %83, sadakat 1.00 → 0.92 |
 | Cross-encoder rerank (bge-reranker-v2-m3) | Getirme uçtu (MRR 0.76 → 0.92, bağlam 5.0 → 2.1 parça) ama doğru cevap değişmedi. Bedeli +2 GB bellek, +1.4 sn/soru. Kod kaldırıldı; ölçümü ve gerekçesi ROADMAP §8dd'de |
 | Parent-child: bölünmüş maddenin tamamını bağlama al | 21/25 → 19/25; aynı fikrin üçüncü kaybı, koddan çıkarıldı (§8ee) |
+| Şemaya `dallar` alanı: her eşiğin koşulu ve maddesi ayrı istenir | Hata katmanları birebir aynı kaldı (üretim 3 · disiplin 2 · getirme 1), hedeflenen ALES hatası düzelmedi, medyan süre 43 → 68 sn. Kod kaldırıldı |
 | Chunk tavanını 2200 → 5200 (maddeleri bütün tut) | Getirme iyileşti, cevap düştü: bağlam 16.850 karaktere çıkıp `num_ctx` 8192'yi taşırdı (§8u) |
 | Prompt'a "aynı konu ≠ cevabın parçası" kuralı | 1 soru düzeldi, 3 soru bozuldu — künye yine ilk kırılan (§8ff) |
 | Prompt'a "önce ana değerler, sonra istisnalar" kuralı | Hedef soruda işe yaradı, künyeyi bozdu: 12/13 → 11/13 (§8t) |

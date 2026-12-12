@@ -1,0 +1,43 @@
+
+[1mCevap ölçümü[0m
+
+  kategori        dogru  fazla katman     sadakat     sn  soru
+  ----------------------------------------------------------------------------------------------
+  liste_parca         [92m✓[0m      [90m·[0m [93m          [0m     1.0   47.5  AKTS nedir?
+  tekil               [91m✗[0m      [90m·[0m [91mgetirme   [0m     1.0   63.8  Tezli yüksek lisans programı kaç yarıyıl
+  cok_durumlu         [92m✓[0m      [90m·[0m [93m          [0m     1.0   81.2  Doktora programına başvuruda ALES puanı 
+  cok_durumlu         [91m✗[0m      [92m0[0m [91müretim    [0m   0.909  154.0  Bütün ALES puan sınırları nelerdir, isti
+  cok_durumlu         [91m✗[0m      [92m0[0m [91müretim    [0m     1.0  189.2  ales puan sınırı
+  tekil               [92m✓[0m      [90m·[0m [93m          [0m     1.0  130.0  Zorunlu staj kaç iş günüdür?
+  kunye               [92m✓[0m      [90m·[0m [93m          [0m     1.0   41.5  Staj yönergesinin doküman numarası nedir
+  madde_atfi          [92m✓[0m      [90m·[0m [93m          [0m     1.0   63.9  Anabilim dalı nedir?
+  liste_parca         [92m✓[0m      [90m·[0m [93m          [0m     1.0   67.9  Erasmus+ stajı nedir?
+  baslik_sorusu       [92m✓[0m      [90m·[0m [93m          [0m     1.0  152.4  Tezsiz yüksek lisans programı nedir?
+  baslik_sorusu       [91m✗[0m      [90m·[0m [91müretim    [0m     1.0  152.7  Staj süreçleri nedir?
+  kapsam              [92m✓[0m      [92m0[0m [93m          [0m     1.0   77.5  Önceki Staj Derslerinin Saydırılması
+  kapsam+geçmiş       [92m✓[0m      [92m0[0m [93m          [0m     1.0   58.0  Önceki Staj Derslerinin Saydırılması
+  yandal              [92m✓[0m      [92m0[0m [93m          [0m     1.0   76.4  ⊂ Yandal programına başvurmak için gereken
+  yandal              [92m✓[0m      [92m0[0m [93m          [0m     0.5   77.1  ⊂ Yandala 2. sınıfta başvurabilir miyim?
+  yandal              [92m✓[0m      [92m0[0m [93m          [0m     1.0   81.7  ⊂ Yandalda aldığım dersleri anadalımda say
+  yandal              [92m✓[0m      [91m1[0m [93mdisiplin  [0m     1.0  106.7  ⊂ Yandal programından mezun olmak için hem
+  yandal              [92m✓[0m      [92m0[0m [93m          [0m     1.0   57.6  ⊂ Anadalımdan mezun oldum ama yandalı henü
+  yandal·kısaltma      [92m✓[0m      [92m0[0m [93m          [0m     1.0   45.0  ⊂ Yandal başvurusu için GANO kaç olmalıdır
+  yandal·kısaltma      [92m✓[0m      [92m0[0m [93m          [0m     1.0   39.3  ⊂ GANO'm 2.74, yandala başvurabilir miyim?
+  yandal·sınır        [92m✓[0m      [91m1[0m [93mdisiplin  [0m     1.0   63.9  ⊂ GANO'm 2.75, yandala başvurabilir miyim?
+  yandal·ifade        [92m✓[0m      [92m0[0m [93m          [0m     1.0   36.7  ⊂ Yandala başvurmak için kaç ortalama lazı
+  yandal·kontrol      [92m✓[0m      [92m0[0m [93m          [0m     1.0   38.4  ⊂ Yandal başvurusu için genel akademik ort
+  kapsam              [92m✓[0m      [92m0[0m [93m          [0m     1.0   63.1  Erasmus stajı süresi ne kadardır?
+    [91mkapsam taşması[0m: ilişiği kesilir   (Yandal programından mezun olmak iç)
+    [91mkapsam taşması[0m: yarıyıl   (GANO'm 2.75, yandala başvurabilir )
+    [91meksik olgu[0m: YL 55, doktora lisansla 80   (Bütün ALES puan sınırları nelerdir)
+    [91meksik olgu[0m: doktora tezli 60, doktora lisansla 80   (ales puan sınırı)
+
+  doğru cevap : [1m20/24[0m (%83)
+  kapsam        : [1m13/15[0m taşma yok  (9 soruda ölçüt yok)
+  hata katmanı: üretim 3 · disiplin 2 · getirme 1
+  ⊂ = belge filtresiyle ölçüldü (arayüzde belge seçili gibi)
+  ort. sadakat: 0.98
+  süre medyan : 67.9 sn  (en kötü 189.2)
+
+  konu dışı çekimserlik: [1m5/5[0m
+

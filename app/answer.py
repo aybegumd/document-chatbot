@@ -363,53 +363,6 @@ def cekimser_mesaji(bilinmeyen: list[str]) -> str:
             f"tekrar sorar mısınız?")
 
 
-_BIRIM_ADI = re.compile(r"(madde|article|md\.?)\s*(\d+)", re.IGNORECASE)
-
-
-def _birim_adi(s: str) -> str:
-    """"MADDE 17 (1) a)" -> "madde 17". Eşleşmezse küçültülmüş hâli döner."""
-    m = _BIRIM_ADI.search(s or "")
-    return f"madde {m.group(2)}" if m else (s or "").strip().lower()
-
-
-def dallari_dogrula(dallar: list, sonuclar: list[dict]) -> list[str]:
-    """Her eşiğin, BAĞLANDIĞI MADDEDE gerçekten geçip geçmediğini denetler.
-
-    Mevcut sayı denetimi "cevaptaki sayı kanıtta var mı" diye sorar; bu,
-    sayının DOĞRU MADDEYE bağlandığını göstermez. Ölçülmüş vaka (24.09):
-    doktora eşiği 60 bağlamda vardı, model onu alıntıladı, ama cevapta
-    "bazı özel programlarda 60" diye öznesiz bir genellemeye çevirdi.
-    Sayı kanıtta olduğu için doğrulama 1.0 verdi (ROADMAP §8w).
-
-    Burada soru değişiyor: 60, dalın gösterdiği MADDE 17'de geçiyor mu?
-    Dönen liste dayanaksız dalların insan okunur açıklamalarıdır.
-    """
-    if not dallar:
-        return []
-    birimler: dict[str, str] = {}
-
-    for r in sonuclar:
-        b = _birim_adi(r["metadata"].get("unit") or "")
-        if b:
-            birimler[b] = birimler.get(b, "") + "\n" + r["text"]
-    dayanaksiz = []
-    for d in dallar:
-        if not isinstance(d, dict):
-            continue
-        madde = str(d.get("madde", "")).strip()
-        deger = str(d.get("deger", "")).strip()
-        # Model birimi fıkra/bent ekiyle yazabiliyor: "MADDE 17 (1) a)".
-        # Eşleştirme birim ADINA yapılır; ek bilgi kullanıcıya faydalı ama
-        # denetimde gürültüdür.
-        metin = birimler.get(_birim_adi(madde))
-        if metin is None:
-            dayanaksiz.append(f"{deger} → {madde or '(madde yok)'}: madde bağlamda yok")
-        elif not (_sayilar(deger) & _sayilar(metin) if _sayilar(deger)
-                  else _norm(deger) in _norm(metin)):
-            dayanaksiz.append(f"{deger} → {madde}: değer o maddede geçmiyor")
-    return dayanaksiz
-
-
 def cekimser_sebebi(yeterli: bool, gecerli: list) -> str:
     """Çekimserliği KİMİN verdiği: model mi, doğrulama mı?
 
@@ -526,13 +479,10 @@ def answer(soru: str, belge_idleri: list[str] | None = None,
         kesildi = True
 
     alintilar = [a for a in veri.get("alintilar", []) if isinstance(a, str)]
-    dallar = veri.get("dallar") or []
     cevap = (veri.get("cevap") or "").strip()
     yeterli = bool(veri.get("yeterli_bilgi"))
 
     d = dogrula(cevap, alintilar, baglam)
-    d["dal_sayisi"] = len(dallar)
-    d["dayanaksiz_dallar"] = dallari_dogrula(dallar, sonuclar)
     d["kalip"] = kalip_denetimi(soru, cevap, sonuclar)
     # Kaynak gösterirken modelin ham metnini değil, DOĞRULANMIŞ ÇAPAYI
     # kullanıyoruz — kullanıcıya gösterdiğimiz her alıntı belgede birebir var.
@@ -636,13 +586,10 @@ def answer_stream(soru: str, belge_idleri: list[str] | None = None,
         kesildi = True
 
     alintilar = [a for a in veri.get("alintilar", []) if isinstance(a, str)]
-    dallar = veri.get("dallar") or []
     cevap = (veri.get("cevap") or "").strip()
     yeterli = bool(veri.get("yeterli_bilgi"))
 
     d = dogrula(cevap, alintilar, baglam)
-    d["dal_sayisi"] = len(dallar)
-    d["dayanaksiz_dallar"] = dallari_dogrula(dallar, sonuclar)
     d["kalip"] = kalip_denetimi(soru, cevap, sonuclar)
     baglam_n = _norm(baglam)
     gecerli = [_orijinal_haliyle(c, baglam)

@@ -84,12 +84,6 @@ LLM_NUM_CTX = _int("LLM_NUM_CTX", 8192)
 # Düşünmeyen modellerde alan gönderilmez.
 LLM_DUSUNME_KAPALI = _get("LLM_DUSUNME_KAPALI", "0") == "1"
 
-# Çıktı şemasına "dallar" alanı ekler: her sayısal eşiğin KOŞULU ve MADDESİ
-# ayrı alanlarda istenir. Ölçülmüş vaka (24.09): model doktora eşiğini
-# alıntıladığı hâlde cevapta "bazı özel programlarda 60" diye öznesiz bir
-# genellemeye çevirdi ve doğrulama bunu yakalayamadı (sadakat 1.0).
-SEMA_DALLAR = _get("SEMA_DALLAR", "0") == "1"
-
 # --------------------------------------------------------------- chunking
 # Gerekçeler docs/chunking.md'de. Özet: bağlama 5 parça girecek ve bütçemiz
 # ~2000 token; 5 x 400 token ≈ 5 x 1200 karakter (Türkçede ~1 token = 3 karakter).

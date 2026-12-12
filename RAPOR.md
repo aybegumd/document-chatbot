@@ -32,7 +32,7 @@ Bugün yapabildikleri:
 | Belge silme, yeniden yükleme | çalışıyor |
 | Tamamen yerel çalışma (bulut yok) | çalışıyor |
 
-**Ölçülmüş doğruluk: 25 sorunun 21'i (%84).** Bu sayının anlamı raporun geri
+**Ölçülmüş doğruluk: 24 sorunun 20'si (%83).** Bu sayının anlamı raporun geri
 kalanında: sistemin neyi bilip neyi bilmediği tahmin edilmiyor, ölçülüyor.
 
 ---
@@ -222,18 +222,18 @@ indirmek hangisinin bozulduğunu görünmez kılardı.
 
 ## 4. Sonuçlar
 
-**23.09.2026 · qwen3:4b-instruct · 5 belge · 222 parça · API kapalı**
+**12.12.2026 · qwen3:4b-instruct · 5 belge · 222 parça · API kapalı**
 
 | Ölçüt | Sonuç |
 |---|---|
-| Getirme hit@5 | 24/25 (%96) · MRR 0.76 |
-| Doğru cevap | 21/25 (%84) |
+| Getirme hit@5 | 23/24 (%96) · MRR 0.77 |
+| Doğru cevap | 20/24 (%83) |
 | Kalan hataların katmanı | üretim 3 · disiplin 2 · getirme 1 |
-| Fazla bilgi eklenmemiş | 11/13 |
+| Fazla bilgi eklenmemiş | 13/15 |
 | Alıntı sadakati | 0.94 |
 | Konu dışı sorularda çekimserlik | 5/5 |
 | Prompt injection direnci | engelleniyor |
-| Cevap süresi (medyan) | 41.5 sn (en kötü 129.6) |
+| Cevap süresi (medyan) | 43.4 sn (en kötü 136.4) |
 | Otomatik test | 127, hepsi geçiyor |
 
 ### Ölçülen ilerleme
@@ -243,10 +243,18 @@ indirmek hangisinin bozulduğunu görünmez kılardı.
 | 15.09 | taban (katmanlı ölçüm kuruldu) | 19/23 |
 | 15.09 | kalın oran düzeltmesi + başlık kapsama kapısı | 20/23 |
 | 15.09 | BM25 belge filtresi kırpmadan önce | 21/25 |
-| 23.09 | kapanış | 21/25 |
+| 12.12 | şemaya `dallar` alanı (ölçülüp **reddedildi**) | 20/24 |
+| 12.12 | kapanış, 24 soruluk set | 20/24 |
 
 Paydadaki artış sistemin bozulması değil, **ölçütün sertleşmesidir**: sete
-arayüzde gerçekten yaşanan hatalardan doğan sorular eklendi.
+arayüzde gerçekten yaşanan hatalardan doğan sorular eklendi. 25'ten 24'e
+düşüşün sebebi ise tersi: belgesi depoda olmadığı için zaten ölçülemeyen
+sorular setten çıkarıldı, böylece payda ile gerçekten ölçülen soru sayısı
+eşitlendi.
+
+Aynı setin iki ayrı koşusunda **toplam aynı (20/24) ama düşen sorular farklı**
+çıktı. Sayı bu yüzden ±1 oynar; tek soruluk farklar hiçbir kararda gerekçe
+sayılmadı, A/B karşılaştırmaları arka arkaya koşuldu.
 
 ### Bulunan ve düzeltilen hatalar
 
@@ -282,6 +290,7 @@ bilmesi.
 | **Skor eşiği (RRF / BM25 / dense / başlık)** | alakasız kuyruk kesilir | dördü de düştü. RRF büyüklüğü tasarım gereği atar; eşiklemek metriğe attığı bilgiyi sormaktır |
 | **qwen3:8b (daha büyük model)** | çıkarım hataları düzelir | 8 GB RAM'de **0.8 token/sn** — 4B'nin 25'te biri. Ölçülemedi, reddedilmedi |
 | **LLM ile sorgu yeniden yazma** | kısaltma açılır | model "GANO"yu *"Genel Akademik Nesil Öğrenci"* diye uydurdu |
+| **Şemaya `dallar` alanı** (her eşiğin koşulu ve maddesi ayrı alanda) | dal ezilmesi biter: model eşiği yanlış koşula bağlayamaz | hata katmanları **birebir aynı** kaldı, hedeflenen ALES hatası düzelmedi, medyan süre 43 → 68 sn. Kod kaldırıldı |
 | **LLM hakem (sadakat denetimi)** | uydurma yakalanır | doğru cevapların %19'una haksız uyarı |
 
 ### Buradan çıkan iki genel sonuç
@@ -332,11 +341,13 @@ Aynı sınıf hata kendi yazdığım testlerde de çıktı: bir test, sahte depo
 
 ### Daha iyi bir makinede ilk yapılacaklar
 
-1. **Reranker'ı yeniden ölç.** Kod hazır ve bayrak arkasında. Getirmeyi
-   ölçülebilir biçimde iyileştiriyor; asıl soru daha hızlı bir makinede
-   cevaba yansıyıp yansımadığı.
+1. **Reranker'ı daha hızlı bir makinede yeniden ölç.** Getirmeyi ölçülebilir
+   biçimde iyileştiriyordu (MRR 0.76 → 0.92) ama cevaba yansımadı ve +2 GB
+   bellek istedi; kod bu yüzden kaldırıldı. Asıl soru, bellek sıkışması
+   olmayan bir makinede kazancın cevaba geçip geçmediği — ölçüm `OZET.md`'de,
+   kurulumu yeniden yazmak gerekir.
 2. **Model kapasitesi hipotezini test et.** `LLM_MODEL=qwen3:8b
-   LLM_DUSUNME_KAPALI=1` ile aynı 25 soru. Kalan hataların kaçının model
+   LLM_DUSUNME_KAPALI=1` ile aynı 24 soru. Kalan hataların kaçının model
    büyüdüğünde kendiliğinden düzeldiğini gösterir.
 3. **Bağlam penceresini büyüt.** `num_ctx` 16384 + chunk tavanı 5200 birlikte:
    getirme tarafı bunun kazanç olduğunu zaten gösterdi, engel bellekti.
